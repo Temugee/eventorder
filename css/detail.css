@@ -1,0 +1,431 @@
+/* ============================================================
+   SmartEvent — Event Hall Detail / booking page
+   ============================================================ */
+
+.detail-loading {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--on-accent);
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: .02em;
+    background: #1a1a1a;
+}
+
+/* blurred hall photo behind the whole detail view */
+.detail-bg {
+    min-height: 100vh;
+    padding: clamp(16px, 4vw, 56px) clamp(12px, 2.5vw, 28px);
+    background-color: #1a1a1a;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.detail-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(28px) brightness(.78);
+    -webkit-backdrop-filter: blur(28px) brightness(.78);
+    background: rgba(26, 22, 20, .45);
+}
+
+.detail {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 26px;
+    align-items: start;
+}
+
+/* ───────── Gallery ───────── */
+.gallery {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 3.2;
+    background: var(--bg-subtle);
+    box-shadow: var(--shadow-xl);
+}
+
+.gallery__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery__nav {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--line);
+}
+
+.gallery__count {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    letter-spacing: .08em;
+    color: var(--ink);
+    padding: 0 6px;
+}
+
+.gallery__arrow {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background .15s ease, transform .12s ease;
+}
+.gallery__arrow:hover { background: var(--accent); color: var(--on-accent); }
+.gallery__arrow:active { transform: scale(.92); }
+
+/* ───────── Info card ───────── */
+.info {
+    background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    border-radius: var(--radius-lg);
+    padding: 30px 30px 32px;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--line);
+}
+
+.info__title {
+    margin: 0 0 18px;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.info__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--bg-muted);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+}
+.pill svg { color: var(--accent); }
+.pill--wide { width: 100%; }
+
+.info__desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.info__desc--open {
+    -webkit-line-clamp: unset;
+    overflow: visible;
+}
+
+.info__more {
+    margin: 8px 0 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--accent);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+/* ───────── Booking sub-card ───────── */
+.booking {
+    margin-top: 24px;
+    background: var(--bg-muted);
+    border-radius: var(--card-radius);
+    padding: 18px;
+    border: 1px solid var(--line);
+}
+
+.booking__price {
+    margin: 0 0 14px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* a field = head button + optional expanded panel */
+.field {
+    background: var(--bg-surface);
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+}
+.field--active { box-shadow: inset 0 0 0 1.5px var(--gold); }
+.field--error { box-shadow: inset 0 0 0 1.5px var(--danger); }
+
+.field__head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border: none;
+    background: none;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+}
+.field__placeholder { color: var(--ink-faint); font-weight: 400; }
+.field__chevron { color: var(--ink-faint); font-size: 14px; }
+
+.field__error-msg {
+    margin: -4px 4px 10px;
+    font-size: 12px;
+    color: var(--danger);
+}
+
+/* ── event-type dropdown ── */
+.dropdown {
+    border-top: 1px solid var(--line);
+    padding: 4px 0;
+}
+.dropdown__item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 11px 16px;
+    border: none;
+    background: none;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .12s ease;
+}
+.dropdown__item:hover { background: var(--bg-muted); }
+
+/* ── guest counter ── */
+.counter {
+    border-top: 1px solid var(--line);
+    padding: 6px 16px 12px;
+}
+.counter__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    font-size: 14px;
+    color: var(--ink);
+}
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.stepper button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+.stepper button:hover { background: var(--accent); color: var(--on-accent); }
+.stepper__val {
+    min-width: 18px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ── date & time ── */
+.datetime { border-top: 1px solid var(--line); padding: 12px 14px 14px; }
+
+.dt-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.dt-chip {
+    border: none;
+    background: var(--bg-subtle);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .15s ease;
+}
+.dt-chip:hover { background: var(--accent-soft); }
+.dt-chip--label { background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--line-strong); cursor: default; }
+.dt-chip--label:hover { background: var(--bg-surface); }
+.dt-dash { color: var(--ink-faint); }
+
+.timeslots {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+.timeslot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
+    font-size: 14px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .12s ease;
+}
+.timeslot:hover:not(:disabled) { background: var(--bg-muted); }
+.timeslot--sel { background: var(--accent-soft); font-weight: 600; }
+.timeslot--booked { color: var(--ink-faint); cursor: not-allowed; }
+.timeslot__label { color: var(--ink-faint); font-size: 13px; }
+.timeslot--booked .timeslot__label { color: var(--ink-faint); }
+
+/* ───────── Calendar ───────── */
+.calendar { padding: 2px; }
+.calendar__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding: 0 4px;
+}
+.calendar__title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.calendar__steps { display: flex; gap: 8px; }
+.calendar__steps button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+.calendar__steps button:hover { background: var(--accent); color: var(--on-accent); }
+
+.calendar__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+.calendar__grid--head { margin-bottom: 4px; }
+.calendar__dow {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-faint);
+    padding: 4px 0;
+}
+.calendar__dow:first-child, .calendar__dow:last-child { color: var(--gold-strong); }
+
+.calendar__cell {
+    aspect-ratio: 1;
+    border: none;
+    background: none;
+    border-radius: 50%;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .12s ease;
+}
+.calendar__cell:hover:not(:disabled):not(.calendar__cell--empty) { background: var(--bg-subtle); }
+.calendar__cell--empty { cursor: default; }
+.calendar__cell--past { color: var(--ink-faint); cursor: not-allowed; opacity: .55; }
+.calendar__cell--sel { background: var(--gold); color: var(--on-gold); font-weight: 700; }
+.calendar__grid:not(.calendar__grid--head) .calendar__cell:nth-child(7n+1):not(.calendar__cell--sel):not(.calendar__cell--past),
+.calendar__grid:not(.calendar__grid--head) .calendar__cell:nth-child(7n):not(.calendar__cell--sel):not(.calendar__cell--past) {
+    color: var(--gold-strong);
+}
+
+/* ───────── Submit ───────── */
+.booking__cta {
+    width: 100%;
+    margin-top: 6px;
+    padding: 15px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    color: var(--ink-faint);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: not-allowed;
+    transition: background .15s ease, color .15s ease, transform .12s ease;
+}
+.booking__cta--active {
+    background: var(--accent);
+    color: var(--on-accent);
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+}
+.booking__cta--active:hover { background: var(--accent-strong); }
+.booking__cta--active:active { transform: scale(.99); }
+
+/* ───────── Responsive ───────── */
+@media (max-width: 880px) {
+    .detail { grid-template-columns: 1fr; }
+    .gallery { aspect-ratio: 16 / 11; }
+}
+
+@media (max-width: 520px) {
+    .detail-bg { padding: 24px 12px; }
+    .info { padding: 22px 18px 24px; }
+}
